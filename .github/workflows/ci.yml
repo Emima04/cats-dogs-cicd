@@ -6,7 +6,7 @@ on:
 
 jobs:
   build-test:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     permissions:
       contents: read
       packages: write
@@ -31,3 +31,7 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/emima04/cats-dogs-cicd:latest
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f deployment.yaml
+          kubectl rollout status deployment/cats-dogs-app

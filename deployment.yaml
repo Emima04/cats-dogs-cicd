@@ -12,10 +12,9 @@ spec:
       labels:
         app: cats-dogs-app
     spec:
-      nodeName: controlplane
       containers:
       - name: cats-dogs
-        image: cats-dogs:latest
-        imagePullPolicy: Never
+        image: ghcr.io/emima04/cats-dogs-cicd:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 80
